@@ -1,3 +1,6 @@
+// Name: Read Rafi
+// Project 4
+
 #include <iostream>
 #include <vector>
 #include <string>
@@ -10,6 +13,15 @@ int pathfindDriver(int argc, char **argv) {
     
     // Begin your code here. Feel free to add any helper functions or classes you need,
     // as long as we only have to call this function to run the specified assignment.
+
+    string graphFile = argv[1];
+    int startVertex = stoi(argv[2]);
+
+    Graph g;
+    g.buildGraph(graphFile);
+
+    // Compute and trace shortest paths using the priority queue
+    g.dijkstra(startVertex);
 
     return 0;
 }
